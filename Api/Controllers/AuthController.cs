@@ -63,4 +63,11 @@ public class AuthController : ControllerBase
             role = User.FindFirstValue(ClaimTypes.Role)
         });
     }
+
+    [Authorize(Roles = "Admin")]
+    [HttpGet("admin-test")]
+    public IActionResult AdminTest()
+    {
+        return Ok(new { mesaj = "Admin yetkisi doğrulandı!" });
+    }
 }
