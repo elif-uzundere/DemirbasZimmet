@@ -51,6 +51,7 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    db.Database.Migrate();   // veritabanı yoksa migration'larla oluşturur
     var config = scope.ServiceProvider.GetRequiredService<IConfiguration>();
 
     var adminEmail = config["Admin:Email"] ?? "admin@demirbas.com";
