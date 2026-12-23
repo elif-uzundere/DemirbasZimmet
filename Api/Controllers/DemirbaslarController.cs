@@ -1,3 +1,4 @@
+using System.Net.Http.Json;
 using Api.Data;
 using Api.Dtos;
 using Api.Models;
@@ -13,10 +14,23 @@ namespace Api.Controllers;
 public class DemirbaslarController : ControllerBase
 {
     private readonly AppDbContext _db;
+    private static readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(2) };
 
     public DemirbaslarController(AppDbContext db)
     {
         _db = db;
+    }
+
+    private static async Task BildirimGonderAsync(string baslik, string mesaj, string tip = "info")
+    {
+        try
+        {
+            await _http.PostAsJsonAsync("http://localhost:4000/notify", new { baslik, mesaj, tip });
+        }
+        catch
+        {
+            // notify-server kapalıysa API işlemi yine de tamamlansın
+        }
     }
 
     // Arama, filtreleme ve sayfalama: /api/demirbaslar?arama=laptop&durum=Depoda&sayfa=1&boyut=10
@@ -87,6 +101,8 @@ public class DemirbaslarController : ControllerBase
         _db.Demirbaslar.Add(d);
         await _db.SaveChangesAsync();
 
+        await BildirimGonderAsync("Yeni Demirbaş Eklendi", $"{d.Ad} ({d.SeriNo}) eklendi.", "success");
+
         return CreatedAtAction(nameof(Getir), new { id = d.Id },
             new { d.Id, d.Ad, d.SeriNo, d.Kategori, d.Durum, d.BirimId });
     }
@@ -111,6 +127,9 @@ public class DemirbaslarController : ControllerBase
         if (d.Durum != "Zimmetli") d.Durum = dto.Durum;   // zimmetli demirbaşın durumu iade ile değişir
 
         await _db.SaveChangesAsync();
+
+        await BildirimGonderAsync("Demirbaş Güncellendi", $"{d.Ad} ({d.SeriNo}) güncellendi.", "info");
+
         return Ok(new { d.Id, d.Ad, d.SeriNo, d.Kategori, d.Durum, d.BirimId });
     }
 
@@ -126,6 +145,9 @@ public class DemirbaslarController : ControllerBase
 
         _db.Demirbaslar.Remove(d);
         await _db.SaveChangesAsync();
+
+        await BildirimGonderAsync("Demirbaş Silindi", $"{d.Ad} ({d.SeriNo}) silindi.", "warning");
+
         return NoContent();
     }
 }
