@@ -6,6 +6,7 @@ Kurumsal demirbaş kayıtlarını, birim atamalarını ve zimmet geçmişini yö
 
 - **Backend:** ASP.NET Core Web API, Entity Framework Core, SQL Server, JWT Authentication
 - **Frontend:** React (Vite)
+- **Canlı Bildirim:** Node.js & Socket.io
 - **Test:** xUnit
 
 ## Temel Özellikler
@@ -15,6 +16,12 @@ Kurumsal demirbaş kayıtlarını, birim atamalarını ve zimmet geçmişini yö
 - **Birim & Zimmet Takibi:** Demirbaşları birimlerle ilişkilendirme ve zimmet geçmişini detay sayfasında görüntüleme
 - **Doğrulama Kuralları:** DTO bazlı veri doğrulama (yeni kayıtlarda yalnızca `Depoda` veya `Arizali` durumları kabul edilir; `Zimmetli` durumu zimmet atamasıyla güncellenir)
 
+## Örnek Kullanıcı Bilgileri
+
+| Rol | E-posta | Şifre |
+|---|---|---|
+| Admin | `admin@demirbas.com` | `Admin123!` |
+
 ## Kurulum ve Çalıştırma
 
 ### 1. Backend (API)
@@ -22,9 +29,10 @@ Kurumsal demirbaş kayıtlarını, birim atamalarını ve zimmet geçmişini yö
 cd Api
 dotnet run
 ```
-API varsayılan olarak `http://localhost:5253` adresinde çalışır.
+API varsayılan olarak `http://localhost:5253` adresinde çalışır. Swagger arayüzüne `http://localhost:5253/swagger` adresinden ulaşılabilir.
 
 ### 2. Frontend (React)
+Yeni bir terminal açarak:
 ```powershell
 cd client
 npm install
@@ -53,3 +61,7 @@ dotnet test Api.Tests
 
 ### Birim Test Sonuçları
 ![Test Sonuçları](screenshots/tests.png)
+
+## Yapay Zekâ Aracı Kullanımı
+
+Proje geliştirme sürecinde karşılaşılan API/Frontend entegrasyon hatalarının (HTTP 400, bağlantı ve durum eşleştirme sorunları) giderilmesinde, dokümantasyon (`README.md`) şablonunun düzenlenmesinde ve teslim öncesi kontrol aşamalarında yapay zekâ asistanından (Google Gemini) destek alınmıştır. Kod mimarisi, veritabanı işlemleri, testlerin çalıştırılması ve teslim kontrolleri geliştirici tarafından incelenip uygulanmıştır.
