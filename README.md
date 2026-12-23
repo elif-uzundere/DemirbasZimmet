@@ -23,6 +23,15 @@ Kurumsal demirbaş kayıtlarını, birim atamalarını ve zimmet geçmişini yö
 | Admin | `admin@demirbas.com` | `Admin123!` |
 
 ## Kurulum ve Çalıştırma
+### Ön koşullar
+- .NET SDK, Node.js ve yerel bir SQL Server kurulu olmalıdır.
+- `Api/appsettings.Example.json` dosyasını `Api/appsettings.Development.json` adıyla kopyalayın.
+  Bağlantı dizesindeki `Server=.` kısmını kendi SQL Server adınıza göre düzenleyin.
+- Veritabanı, API ilk çalıştığında migration ile otomatik oluşturulur.
+
+### Çalıştırma sırası
+Üç ayrı terminalde sırasıyla: (1) API, (2) Socket.io bildirim sunucusu (port 4000), (3) React arayüzü.
+Ayrıntılar aşağıdadır.
 
 ### 1. Backend (API)
 ```powershell
