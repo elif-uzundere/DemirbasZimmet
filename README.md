@@ -44,7 +44,13 @@ Arayüz varsayılan olarak `http://localhost:5173` adresinde açılır.
 ```powershell
 dotnet test Api.Tests
 ```
-
+### 4. Canlı Bildirim Sunucusu (Socket.io)
+Yeni bir terminal açarak:
+```powershell
+cd notify-server
+npm install
+node server.js
+```
 ## Ekran Görüntüleri
 
 ### Giriş Ekranı
