@@ -79,4 +79,4 @@ node server.js
 
 ## Yapay Zekâ Aracı Kullanımı
 
-Proje geliştirme sürecinde karşılaşılan API/Frontend entegrasyon hatalarının (HTTP 400, bağlantı ve durum eşleştirme sorunları) giderilmesinde, dokümantasyon (`README.md`) şablonunun düzenlenmesinde ve teslim öncesi kontrol aşamalarında yapay zekâ asistanından (Google Gemini) destek alınmıştır. Kod mimarisi, veritabanı işlemleri, testlerin çalıştırılması ve teslim kontrolleri geliştirici tarafından incelenip uygulanmıştır.
+Bu projede Claude (Anthropic) ve Google Gemini yapay zekâ asistanlarından yararlandım: proje planlaması, veritabanı modelleri, API uç noktaları, JWT kimlik doğrulaması, React sayfaları, Socket.io bildirim servisi ve testler için kod önerileri aldım; hata ayıklamada da destek aldım. Kodları kendi bilgisayarımda çalıştırıp test ettim, gerekli yerleri düzenledim ve her bölümün nasıl çalıştığını anlatabilirim.
