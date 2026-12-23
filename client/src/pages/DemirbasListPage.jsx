@@ -10,10 +10,10 @@ export default function DemirbasListPage() {
 
   const loadData = async () => {
     try {
-      const res = await api.get("/demirbaslar", {
-        params: { arama, durum, sayfa, sayfaBoyutu: 10 },
-      });
-      setItems(Array.isArray(res.data) ? res.data : res.data.veriler || []);
+     const res = await api.get("/demirbaslar", {
+  params: { arama, durum, sayfa, boyut: 10 },
+});
+setItems(Array.isArray(res.data) ? res.data : res.data.veri || []);
     } catch (err) {
       console.error("Liste alınamadı:", err);
     }
@@ -43,12 +43,12 @@ export default function DemirbasListPage() {
           value={arama}
           onChange={(e) => setArama(e.target.value)}
         />
-        <select value={durum} onChange={(e) => setDurum(e.target.value)}>
-          <option value="">Tüm Durumlar</option>
-          <option value="Depoda">Depoda</option>
-          <option value="Zimmetli">Zimmetli</option>
-          <option value="Bakimda">Bakımda</option>
-        </select>
+       <select value={durum} onChange={(e) => setDurum(e.target.value)}>
+  <option value="">Tüm Durumlar</option>
+  <option value="Depoda">Depoda</option>
+  <option value="Zimmetli">Zimmetli</option>
+  <option value="Arizali">Arızalı</option>
+</select>
         <button type="submit">Filtrele</button>
       </form>
 

@@ -7,7 +7,9 @@ export default function DemirbasDetailPage() {
   const [item, setItem] = useState(null);
 
   useEffect(() => {
-    api.get(`/demirbaslar/${id}`).then((res) => setItem(res.data)).catch(console.error);
+    api.get(`/demirbaslar/${id}`)
+      .then((res) => setItem(res.data.demirbas))
+      .catch(console.error);
   }, [id]);
 
   if (!item) return <p style={{ padding: 24 }}>Yükleniyor...</p>;
@@ -17,6 +19,8 @@ export default function DemirbasDetailPage() {
       <h1>{item.ad}</h1>
       <p><strong>ID:</strong> {item.id}</p>
       <p><strong>Seri No:</strong> {item.seriNo}</p>
+      <p><strong>Kategori:</strong> {item.kategori}</p>
+      <p><strong>Birim:</strong> {item.birimAd}</p>
       <p><strong>Durum:</strong> {item.durum}</p>
       <Link to="/">← Listeye Dön</Link>
     </main>
